@@ -15,6 +15,9 @@ python simular_marlup.py --video                # graba video_marlup_rps.mp4 con
 python simular_marlup.py --video --exagerar-olas 3   # olas dibujadas x3 (solo visual: el flotador sigue la real)
 python simular_marlup.py --video --camara sigue       # cámara que sigue a la base (por defecto queda fija)
 python simular_marlup.py --video --sin-rastro         # sin la línea roja de la trayectoria de la base
+python simular_marlup.py --estilo-mar bandas         # color del mar: deep (defecto), bandas, pendiente o liso
+python simular_marlup.py --curvas lineas             # curvas de nivel: auto (defecto), textura, lineas o no
+python simular_marlup.py --cielo dia                 # cielo de antes (por defecto: atardecer)
 python simular_marlup.py --base impuesta       # roll/pitch/heave impuestos a la base (sin hidrodinámica)
 python simular_marlup.py --modelo cad|upu      # otras topologías de juntas
 python simular_marlup.py --plato-macizo        # plato de aluminio macizo de 176 kg (vuelca)
@@ -27,7 +30,7 @@ python generar_marlup.py --junta rps --meshdir ../../RENDER/cad    # regenera ma
 | `generar_marlup.py` | Genera el MJCF. **Fuente de verdad:** los `marlup_*.xml` no se editan a mano. |
 | `hidro_marlup.py` | Volumen desplazado y centro de carena: recorta la malla real del flotador contra el plano del agua. |
 | `mar_marlup.py` | Oleaje irregular, empuje, amortiguamiento, amarre, equilibrio inicial y GM. |
-| `agua_marlup.py` | Superficie del mar visible: malla de 64×64 con sombreado suave en una ventana de 160 m que sigue a la base. Se inyecta al simular y es solo visual; ~20 ms por cuadro. La alternativa más cara, hfield, se comparó en `hoja_opciones_olas.png`. |
+| `agua_marlup.py` | Superficie del mar visible: malla de 64×64 con sombreado suave en una ventana de 160 m que sigue a la base. Se inyecta al simular y es solo visual; ~20 ms por cuadro. La alternativa más cara, hfield, se comparó en `hoja_opciones_olas.png`. Colorea el mar por estilos (`hoja_estilos_mar.png`, `candidatos_mar.png`): `deep` por altura (celeste a blanco, por defecto), `bandas`, `pendiente` o `liso`. Agrega curvas de nivel cada 0.25 m: en textura con GPU integrada y como líneas 3D nítidas con GPU dedicada (`auto`; la causa de la diferencia está en `diagnostico_curvas_nivel.png`). Pone además un mar exterior plano de 3 km hasta el horizonte y el cielo de atardecer. |
 | `rastro_marlup.py` | Rastro rojo de la trayectoria de la base (líneas de la GPU cada 0.05 s) en el video, la captura y el visor. Con la cámara fija (por defecto) se ve cómo deriva y orbita con la ola: con Hs 2 m recorre ~1.5 m en x, ~1.1 m en y y ~1.7 m en heave. |
 | `video_marlup.py` | Grabación MP4: vista que sigue a la base, panel con ángulos, carrera, fuerza y mando de cada cilindro, e historia de 12 s de roll y pitch. |
 | `simular_marlup.py` | Lazo completo: IMU de la base → IK → PI de 10 ms (Kp = 20, Ki = 1) → válvulas → cilindros. Imprime métricas y guarda `sim_marlup_*.png`. |
