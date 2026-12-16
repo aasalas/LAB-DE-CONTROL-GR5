@@ -1,0 +1,30 @@
+{
+ "unidades": "mm",
+ "L_cad_entre_centros_de_junta": 1454.7,
+ "largo_vastago": 736.0,
+ "carrera": 450,
+ "psi_base_deg": -77.7,
+ "psi_mesa_deg": -78.4,
+ "escuadra_mesa": {
+  "z": [
+   -61.1,
+   125.7
+  ],
+  "hacia_el_centro": 125.9,
+  "hacia_afuera": 60.6
+ },
+ "escuadra_base": {
+  "z": [
+   -133.2,
+   38.2
+  ],
+  "hacia_el_centro": 105.9,
+  "hacia_afuera": 35.7
+ },
+ "herraje_mesa_sobre_la_junta": 125.7,
+ "herraje_base_bajo_la_junta": 144.2,
+ "volumen_cad_cm3": 9287,
+ "masa_estimada_kg": 36.5,
+ "piezas": 22,
+ "nota": "pose casi extendida (la carrera del cilindro es 450): retraido = L_cad - 450. El vastago se desliza a lo largo de +z."
+}

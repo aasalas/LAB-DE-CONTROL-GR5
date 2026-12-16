@@ -1,0 +1,37 @@
+{
+ "cara_anclaje_base_vs_tope_de_la_base_mm": 0.0,
+ "cara_anclaje_mesa_vs_cara_inferior_de_la_placa_mm": 0.0,
+ "juntas_libres_de_las_12": 12,
+ "deflexion_de_la_junta_deg (base, mesa) por pata": [
+  [
+   30.8,
+   30.8
+  ],
+  [
+   30.8,
+   30.8
+  ],
+  [
+   30.8,
+   30.8
+  ],
+  [
+   30.8,
+   30.8
+  ],
+  [
+   30.8,
+   30.8
+  ],
+  [
+   30.8,
+   30.8
+  ]
+ ],
+ "distancia_cara_a_centro_junta_mm": 120.0,
+ "pose": {
+  "tilt": 0.0,
+  "azim": 0.0,
+  "dz": 0.0
+ }
+}

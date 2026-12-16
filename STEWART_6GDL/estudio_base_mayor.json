@@ -1,0 +1,254 @@
+[
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 760,
+  "H_mm": 1299,
+  "pata_vs_vertical_deg": 20.3,
+  "abertura_mm": 1173,
+  "tobera_z_mm": 1039,
+  "holgura_pluma_mm": 716,
+  "tilt_max_heave0": 27.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   27.0,
+   15.0,
+   16.0
+  ],
+  "tilt_max_heave+100": 15.0,
+  "tilt_max_heave-100": 16.5,
+  "heave_puro": [
+   -240.0,
+   235.0
+  ]
+ },
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 850,
+  "H_mm": 1269,
+  "pata_vs_vertical_deg": 23.9,
+  "abertura_mm": 1298,
+  "tobera_z_mm": 1009,
+  "holgura_pluma_mm": 854,
+  "tilt_max_heave0": 27.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   27.0,
+   15.0,
+   18.0
+  ],
+  "tilt_max_heave+100": 15.5,
+  "tilt_max_heave-100": 18.0,
+  "heave_puro": [
+   -250.0,
+   240.0
+  ]
+ },
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 950,
+  "H_mm": 1226,
+  "pata_vs_vertical_deg": 28.4,
+  "abertura_mm": 1437,
+  "tobera_z_mm": 966,
+  "holgura_pluma_mm": 1011,
+  "tilt_max_heave0": 27.5,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   25.0,
+   16.0,
+   20.0
+  ],
+  "tilt_max_heave+100": 16.5,
+  "tilt_max_heave-100": 20.0,
+  "heave_puro": [
+   -260.0,
+   250.0
+  ]
+ },
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 1000,
+  "H_mm": 1201,
+  "pata_vs_vertical_deg": 30.8,
+  "abertura_mm": 1506,
+  "tobera_z_mm": 941,
+  "holgura_pluma_mm": 1091,
+  "tilt_max_heave0": 27.5,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   24.0,
+   17.0,
+   21.0
+  ],
+  "tilt_max_heave+100": 17.0,
+  "tilt_max_heave-100": 21.5,
+  "heave_puro": [
+   -270.0,
+   255.0
+  ]
+ },
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 1050,
+  "H_mm": 1172,
+  "pata_vs_vertical_deg": 33.3,
+  "abertura_mm": 1576,
+  "tobera_z_mm": 912,
+  "holgura_pluma_mm": 1173,
+  "tilt_max_heave0": 28.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   23.0,
+   17.0,
+   21.0
+  ],
+  "tilt_max_heave+100": 17.5,
+  "tilt_max_heave-100": 23.5,
+  "heave_puro": [
+   -280.0,
+   260.0
+  ]
+ },
+ {
+  "modo": "mesa fija (RT 507)",
+  "RB": 1150,
+  "H_mm": 1105,
+  "pata_vs_vertical_deg": 38.7,
+  "abertura_mm": 1715,
+  "tobera_z_mm": 845,
+  "holgura_pluma_mm": 1341,
+  "tilt_max_heave0": 29.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   18.0,
+   18.0,
+   15.0
+  ],
+  "tilt_max_heave+100": 18.5,
+  "tilt_max_heave-100": 30.0,
+  "heave_puro": [
+   -310.0,
+   275.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 760,
+  "H_mm": 1299,
+  "pata_vs_vertical_deg": 20.3,
+  "abertura_mm": 1173,
+  "tobera_z_mm": 1039,
+  "holgura_pluma_mm": 716,
+  "tilt_max_heave0": 27.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   27.0,
+   15.0,
+   16.0
+  ],
+  "tilt_max_heave+100": 15.0,
+  "tilt_max_heave-100": 16.5,
+  "heave_puro": [
+   -240.0,
+   235.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 850,
+  "H_mm": 1279,
+  "pata_vs_vertical_deg": 22.8,
+  "abertura_mm": 1298,
+  "tobera_z_mm": 1019,
+  "holgura_pluma_mm": 850,
+  "tilt_max_heave0": 24.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   24.0,
+   14.0,
+   15.0
+  ],
+  "tilt_max_heave+100": 14.0,
+  "tilt_max_heave-100": 15.5,
+  "heave_puro": [
+   -245.0,
+   240.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 950,
+  "H_mm": 1254,
+  "pata_vs_vertical_deg": 25.6,
+  "abertura_mm": 1437,
+  "tobera_z_mm": 994,
+  "holgura_pluma_mm": 1000,
+  "tilt_max_heave0": 22.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   22.0,
+   13.0,
+   14.0
+  ],
+  "tilt_max_heave+100": 13.0,
+  "tilt_max_heave-100": 14.5,
+  "heave_puro": [
+   -255.0,
+   245.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 1000,
+  "H_mm": 1240,
+  "pata_vs_vertical_deg": 27.1,
+  "abertura_mm": 1506,
+  "tobera_z_mm": 980,
+  "holgura_pluma_mm": 1075,
+  "tilt_max_heave0": 21.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   21.0,
+   12.0,
+   14.0
+  ],
+  "tilt_max_heave+100": 12.5,
+  "tilt_max_heave-100": 14.0,
+  "heave_puro": [
+   -260.0,
+   245.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 1050,
+  "H_mm": 1225,
+  "pata_vs_vertical_deg": 28.6,
+  "abertura_mm": 1576,
+  "tobera_z_mm": 965,
+  "holgura_pluma_mm": 1151,
+  "tilt_max_heave0": 20.0,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   20.0,
+   12.0,
+   14.0
+  ],
+  "tilt_max_heave+100": 12.0,
+  "tilt_max_heave-100": 14.0,
+  "heave_puro": [
+   -265.0,
+   250.0
+  ]
+ },
+ {
+  "modo": "mesa escala (RT = 2/3 RB)",
+  "RB": 1150,
+  "H_mm": 1193,
+  "pata_vs_vertical_deg": 31.6,
+  "abertura_mm": 1715,
+  "tobera_z_mm": 933,
+  "holgura_pluma_mm": 1303,
+  "tilt_max_heave0": 18.5,
+  "tilt_max_con_juntas_h0_p100_n100": [
+   18.0,
+   11.0,
+   13.0
+  ],
+  "tilt_max_heave+100": 11.5,
+  "tilt_max_heave-100": 13.5,
+  "heave_puro": [
+   -275.0,
+   255.0
+  ]
+ }
+]

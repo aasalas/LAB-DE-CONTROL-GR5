@@ -1,0 +1,26 @@
+{
+ "unidades": "mm",
+ "ancho_banda": 150.0,
+ "espesor": 12.0,
+ "masa_acero_kg": 44.8,
+ "caja": [
+  1071.5,
+  1237.3,
+  12.0
+ ],
+ "abertura_libre_diametro_inscrito": 709.8,
+ "abertura_libre_diametro_circunscrito": 899.4,
+ "lados_linea_central_mm": [
+  425.1,
+  638.9,
+  425.1,
+  638.9,
+  425.1,
+  638.9
+ ],
+ "holgura_agujero_a_borde_mm": 61.0,
+ "desfase_banda_hacia_el_centro_mm": 0.0,
+ "uniones_en_la_banda": true,
+ "disco_del_anclaje_cubierto": true,
+ "agujero_perno": 28.0
+}
