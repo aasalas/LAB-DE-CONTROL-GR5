@@ -1,0 +1,62 @@
+{
+ "opcion": "A: 6 tramos cortados en los vertices",
+ "margen_mm": 350.0,
+ "fondo": "V 15.0 grados, aristas vivas",
+ "piezas": [
+  "punta_1",
+  "lado_1",
+  "punta_2",
+  "lado_2",
+  "punta_3",
+  "lado_3"
+ ],
+ "masa_por_pieza_kg": [
+  23.909,
+  33.988,
+  23.911,
+  33.983,
+  23.912,
+  33.988
+ ],
+ "taladros_anillo_por_pieza": [
+  3,
+  1,
+  1,
+  4,
+  1,
+  1
+ ],
+ "pieza_mayor_mm": [
+  510,
+  1765,
+  683
+ ],
+ "cabe_en_cama": false,
+ "hidrostatica": {
+  "masa_kg": 1267.219,
+  "masa_casco_kg": 173.773,
+  "m_lamina_sup_kg": 153.664,
+  "m_liner_kg": 206.572,
+  "lastre_kg": 0.0,
+  "vol_quitado_L": 129.276,
+  "A_flotacion_m2": 3.794,
+  "calado_mm": 368.084,
+  "alto_modulo_mm": 668.084,
+  "GM_mm": 1394.477,
+  "Tn_alabeo_s": 1.625
+ },
+ "zeta_supuesto": 0.14,
+ "tilt_rms_deg": {
+  "Tp 5.5 s": 13.93,
+  "Tp 7 s": 9.07,
+  "Tp 11 s": 3.97
+ },
+ "supuestos": {
+  "masa_sobre_anillo_kg": 306.4,
+  "origen_masa_sobre_anillo": "mesa 44.8 + 6 patas del CAD x 36.5 + carga 42.6 kg",
+  "z_sup_m": 0.9,
+  "K": 5.0,
+  "escala_vs_original": 1.25,
+  "masa_anillo_kg": 426.8
+ }
+}

@@ -1,8 +1,30 @@
 # LAB-DE-CONTROL-GR5 — MARLUP
 
-Plataforma de nivelación **MARLUP** (roll, pitch y heave) con tres actuadores
-hidráulicos. Curso Laboratorio de Control, Instituto Tecnológico de Costa Rica.
-Aarón Salas Alvarado, Mónica Solís Murillo, Eduardo Valle Arriola.
+Plataforma de nivelación flotante **MARLUP**, para lanzar un cohete desde el mar. Curso Laboratorio de Control,
+Instituto Tecnológico de Costa Rica. Autor y responsable actual: Aarón Salas Alvarado. *Ad astra in maris.*
+
+## Dos versiones, una historia
+
+| | Versión | Qué es | Dónde está |
+|---|---|---|---|
+| **Vigente** | **MARLUP v2: Stewart 6-GDL** | 6 patas del CAD original, base de viga H, mesa hexagonal, flotador modular, riel y cohete. Más potencial y más viabilidad: es la que sigue (concurso de RL, prototipo, render). | [`STEWART_6GDL/`](STEWART_6GDL/README.md) |
+| Historia | MARLUP v1: plataforma de 3 pistones (3-RPS) | El curso Laboratorio de Control: modelo del pistón, PI en Arduino (PiL), MuJoCo con PPO. Se conserva completa; etiqueta `marlup-v1-3rps`. | `MODELOS/`, `CAD/`, `DOCS/`, `RENDER/` (secciones de abajo) |
+
+<p align="center">
+  <img src="STEWART_6GDL/render_colab/renders_colab52/marlup_cam1_3cuartos.jpg" alt="MARLUP v2, plataforma Stewart 6-GDL sobre su flotador con riel y cohete" width="88%">
+  <br>
+  <em>MARLUP v2 (Stewart 6-GDL), render de Blender 5.2.</em>
+</p>
+
+### MARLUP v2 en una mirada
+
+- **Mecánica:** RB 1000 mm, patas del CAD de v1 (Rexroth CDH1 40/28, carrera 450 mm), ensamble exacto por restricciones (< 0.001 mm contra el CAD).
+- **Simulación:** MuJoCo con mar irregular (Hs 2 m, Tp 8 s); verificado contra el ensamble exacto (< 0.2 mm, < 0.05° en 7 poses).
+- **Resultado actual:** control clásico (IK + 6 PI) deja la mesa en ≈ 2.0°, **no cumple 1°**. Es el punto de partida para el RL.
+- **Concurso de RL:** [`STEWART_6GDL/COMPETENCIA_RL.md`](STEWART_6GDL/COMPETENCIA_RL.md) (entorno y evaluador por escribir; el flotador sigue sin validar).
+- **Render y video:** [`STEWART_6GDL/render_colab/`](STEWART_6GDL/render_colab/README.md).
+
+*Lo que sigue describe la v1 (3 pistones), conservada como historia del proyecto.*
 
 <p align="center">
   <img src="DOCS/AVANCES/AVANCE%204/figuras/marlup_colab.jpg" alt="Render al atardecer de la plataforma flotante MARLUP con lanzadera y cohete" width="88%">

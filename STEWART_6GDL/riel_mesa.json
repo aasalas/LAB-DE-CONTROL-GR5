@@ -1,0 +1,34 @@
+{
+ "unidades": "mm",
+ "cohete": {
+  "diametro": 82.6,
+  "largo": 1050.9,
+  "cg_desde_cola": 420.3,
+  "masa_kg": 6.0,
+  "nota": "masa y CG SUPUESTOS"
+ },
+ "riel": {
+  "perfil": "1010 (25.4 mm)",
+  "largo": 2110.0,
+  "separacion_al_eje": 68.0,
+  "masa_kg": 1.56
+ },
+ "refuerzos_y_portico_kg": 36.27,
+ "mesa_kg": 44.8,
+ "carga_total_kg": 43.8,
+ "desfase_CM_conjunto_mm": 29.0,
+ "desfase_CM_de_la_carga_mm": 58.7,
+ "contrapeso_a_-200mm_kg": 12.86,
+ "holgura_minima_a_la_abertura_de_la_base_mm": {
+  "0° azim 0° heave +0": "libre (nada a la altura del anillo)",
+  "15° azim 0° heave +0": "libre (nada a la altura del anillo)",
+  "25° azim 0° heave +0": "libre (nada a la altura del anillo)",
+  "25° azim 90° heave +0": "libre (nada a la altura del anillo)",
+  "25° azim 180° heave +0": "libre (nada a la altura del anillo)",
+  "25° azim 270° heave +0": "libre (nada a la altura del anillo)",
+  "20° azim 90° heave +100": "libre (nada a la altura del anillo)",
+  "20° azim 90° heave -100": "libre (nada a la altura del anillo)"
+ },
+ "holgura_cohete_abertura_mesa_mm": 64.7,
+ "pivote_z": 1336.2
+}

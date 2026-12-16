@@ -1,0 +1,298 @@
+<!-- Plataforma Stewart 6-GDL de MARLUP (prototipo RB 1000 mm, patas CDH1 40/28 del CAD de v1). Generado por MUJOCO/generar_stewart.py.
+     No editar a mano. Marco: z = 0 en la cara inferior del anillo, metros. Base fija; mesa libre (6 GDL), 6 valvulas (u en [-1, 1] -> velocidad). -->
+<mujoco model="stewart_6gdl_fija">
+  <compiler angle="degree" autolimits="true" meshdir="malla"/>
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <size memory="40M"/>
+  <statistic center="0 0 1.2" extent="3.2"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720" azimuth="135" elevation="-15"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6"/>
+  </visual>
+
+  <asset>
+    <texture name="cielo" type="skybox" builtin="gradient" rgb1="0.55 0.7 0.9" rgb2="0.1 0.15 0.25" width="256" height="256"/>
+    <material name="agua" rgba="0.08 0.32 0.5 0.85" specular="0.7" shininess="0.85"/>
+    <material name="acero" rgba="0.620 0.650 0.700 1" specular="0.42" shininess="0.31" reflectance="0.07"/>
+    <material name="acero_galvanizado" rgba="0.420 0.440 0.460 1" specular="0.35" shininess="0.23" reflectance="0.06"/>
+    <material name="aluminio" rgba="0.820 0.840 0.870 1" specular="0.66" shininess="0.43" reflectance="0.14"/>
+    <material name="blanco" rgba="0.950 0.950 0.970 1" specular="0.21" shininess="0.23" reflectance="0.00"/>
+    <material name="cromo" rgba="0.860 0.870 0.900 1" specular="0.70" shininess="0.86" reflectance="0.16"/>
+    <material name="inox" rgba="0.900 0.910 0.940 1" specular="0.66" shininess="0.86" reflectance="0.17"/>
+    <material name="negro" rgba="0.025 0.025 0.030 1" specular="0.32" shininess="0.35" reflectance="0.01"/>
+    <material name="negro_satinado" rgba="0.060 0.060 0.070 1" specular="0.21" shininess="0.23" reflectance="0.00"/>
+    <material name="pintura_azul" rgba="0.070 0.200 0.620 1" specular="0.28" shininess="0.27" reflectance="0.00"/>
+    <material name="placa_mesa" rgba="0.760 0.780 0.820 1" specular="0.39" shininess="0.31" reflectance="0.06"/>
+    <material name="plastico_naranja" rgba="0.820 0.480 0.200 1" specular="0.07" shininess="0.08" reflectance="0.00"/>
+    <mesh name="anclaje_base" file="anclaje_base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cruceta_base" file="cruceta_base.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="anclaje_sup" file="anclaje_sup.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cruceta_sup" file="cruceta_sup.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cuerpo_acero" file="cuerpo_acero.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cuerpo_cromo" file="cuerpo_cromo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cuerpo_negro" file="cuerpo_negro.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cuerpo_pintura_azul" file="cuerpo_pintura_azul.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vastago_acero" file="vastago_acero.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vastago_cromo" file="vastago_cromo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="vastago_negro" file="vastago_negro.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="base_anillo" file="base_anillo.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="placa_mesa" file="placa_mesa.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="riel_portico" file="riel_portico.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="cohete" file="cohete.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flotador_modulos" file="flotador_modulos.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flotador_lamina" file="flotador_lamina.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="flotador_revestimiento" file="flotador_revestimiento.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <default>
+    <geom contype="0" conaffinity="0" density="0"/>
+    <joint damping="5" armature="0.01"/>
+    <equality solref="0.004 1"/>
+  </default>
+
+  <worldbody>
+    <light pos="2 -2 6" dir="-0.4 0.4 -1" directional="true"/>
+    <camera name="general" pos="5.5 -5.5 2.6" xyaxes="0.707 0.707 0 -0.2 0.2 0.96"/>
+    <camera name="juntas" pos="2.4 -1.6 0.9" xyaxes="0.55 0.83 0 -0.16 0.1 0.98"/>
+    <geom name="fondo" type="plane" size="0 0 1" pos="0 0 -6" rgba="0.03 0.12 0.2 1"/>
+    <!-- Linea de flotacion de referencia (flotador sin validar): la base va fija, esto es solo visual -->
+    <geom name="agua" type="box" pos="0 0 -0.3000" size="8 8 0.002" material="agua"/>
+
+    <!-- Base: anillo de viga H + flotador (todo fijo al mundo) -->
+    <geom type="mesh" mesh="base_anillo" material="acero_galvanizado"/>
+    <geom type="mesh" mesh="flotador_modulos" material="plastico_naranja"/>
+    <geom type="mesh" mesh="flotador_lamina" material="aluminio"/>
+    <geom type="mesh" mesh="flotador_revestimiento" material="inox"/>
+    <site name="imu" pos="0 0 0" size="0.02" rgba="1 0 0 1"/>
+    
+      <!-- Pata 1: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="0.970295726 0.241921896 0.28" quat="0.705486879 0.169188325 -0.160499072 -0.669256021"/>
+      <body name="cruz_b1" pos="0.970295726 0.241921896 0.28" quat="0.702272435 0.182204099 -0.168787668 -0.6671775">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u1_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo1" quat="0.997770983 0.0113706062 -0.065755411 1.9641206e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u1_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-82.3481 97.6519"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago1" pos="0 0 1.23" quat="0.451464047 -6.5174282e-18 1.86554495e-17 0.892289311">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x1" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro1" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p1" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t1" quat="0.985907193 -0.166755051 -0.0134074697 7.78070483e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u1_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-70.7996 84.2004"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Pata 2: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="-0.275637356 0.961261696 0.28" quat="0.971494859 0.232981456 0.0102118725 0.0425804937"/>
+      <body name="cruz_b2" pos="-0.275637356 0.961261696 0.28" quat="0.967766755 0.24798529 0.013816894 0.0417120776">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u2_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo2" quat="0.988275776 -0.0260150844 0.150446688 1.98299158e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u2_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-107.5631 72.4369"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago2" pos="0 0 1.23" quat="0.84757155 -1.75732165e-17 -2.76262542e-17 0.530681136">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x2" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro2" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p2" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t2" quat="0.817641219 -0.573876305 -0.0461391744 9.38193022e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u2_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-19.9309 135.0691"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Pata 3: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="-0.69465837 0.7193398 0.28" quat="0.932336156 0.223590436 0.0662718518 0.276341549"/>
+      <body name="cruz_b3" pos="-0.69465837 0.7193398 0.28" quat="0.928928881 0.237276458 0.0733995447 0.274597018">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u3_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo3" quat="0.997770983 0.0113706062 -0.065755411 1.9641206e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u3_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-82.3481 97.6519"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago3" pos="0 0 1.23" quat="0.451464047 2.40017636e-18 2.5417565e-17 0.892289311">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x3" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro3" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p3" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t3" quat="0.985907193 -0.166755051 -0.0134074697 7.78070483e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u3_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-70.7996 84.2004"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Pata 4: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="-0.69465837 -0.7193398 0.28" quat="0.44887164 0.107646987 0.206873796 0.862629474"/>
+      <body name="cruz_b4" pos="-0.69465837 -0.7193398 0.28" quat="0.447759659 0.112026864 0.221670008 0.858966634">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u4_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo4" quat="0.988275776 -0.0260150844 0.150446688 1.98299158e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u4_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-107.5631 72.4369"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago4" pos="0 0 1.23" quat="0.84757155 -3.37044984e-18 1.7430692e-17 0.530681136">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x4" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro4" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p4" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t4" quat="0.817641219 -0.573876305 -0.0461391744 9.38193022e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u4_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-19.9309 135.0691"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Pata 5: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="-0.275637356 -0.961261696 0.28" quat="0.226849276 0.0544021107 0.226770923 0.94559757"/>
+      <body name="cruz_b5" pos="-0.275637356 -0.961261696 0.28" quat="0.226656447 0.0550723586 0.242187213 0.941774519">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u5_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo5" quat="0.997770983 0.0113706062 -0.065755411 1.9641206e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u5_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-82.3481 97.6519"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago5" pos="0 0 1.23" quat="0.451464047 2.99184297e-18 -1.68460268e-17 0.892289311">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x5" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro5" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p5" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t5" quat="0.985907193 -0.166755051 -0.0134074697 7.78070483e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u5_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-70.7996 84.2004"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Pata 6: L = 1230.0 mm entre centros de junta (x = 225.3 mm de carrera) -->
+      <geom type="mesh" mesh="anclaje_base" material="negro" pos="0.970295726 -0.241921896 0.28" quat="-0.522623219 -0.125334469 0.196661924 0.82004898"/>
+      <body name="cruz_b6" pos="0.970295726 -0.241921896 0.28" quat="-0.520007096 -0.135958426 0.207853114 0.817254556">
+        <inertial pos="-4.44959423e-07 -8.7952958e-08 4.17035761e-08" mass="0.635059" fullinertia="0.000465785548 0.000465680702 0.000481799805 1.82432726e-08 1.37932002e-06 2.33285358e-07"/>
+        <joint name="u6_b1" type="hinge" axis="0.981691499 0.169760259 -0.0863901319" range="-91.8219 78.1781"/>
+        <geom type="mesh" mesh="cruceta_base" material="negro_satinado"/>
+        <body name="cuerpo6" quat="0.988275776 -0.0260150844 0.150446688 1.98299158e-06">
+          <inertial pos="-3.08999479e-06 9.27779958e-08 0.430791946" mass="22.7225" fullinertia="1.77551164 1.77316779 0.071943864 -0.000116896369 1.47966986e-05 5.73960241e-06"/>
+          <joint name="u6_b2" type="hinge" axis="-0.170389447 0.985376799 0" range="-107.5631 72.4369"/>
+          <geom type="mesh" mesh="cuerpo_acero" material="acero"/>
+          <geom type="mesh" mesh="cuerpo_cromo" material="cromo"/>
+          <geom type="mesh" mesh="cuerpo_negro" material="negro"/>
+          <geom type="mesh" mesh="cuerpo_pintura_azul" material="pintura_azul"/>
+          <body name="vastago6" pos="0 0 1.23" quat="0.84757155 -1.28030098e-17 -1.65622508e-17 0.530681136">
+            <inertial pos="-1.09821018e-05 -8.73986296e-07 -0.322107838" mass="6.81699" fullinertia="0.454081596 0.457268896 0.00562560352 -0.000245076529 -3.71894033e-05 -3.00725883e-06"/>
+            <joint name="x6" type="slide" axis="0 0 1" ref="0.2253" range="0 0.45" damping="50" armature="2"/>
+            <joint name="giro6" type="hinge" axis="0 0 1" damping="1"/>
+            <geom type="mesh" mesh="vastago_acero" material="acero"/>
+            <geom type="mesh" mesh="vastago_cromo" material="cromo"/>
+            <geom type="mesh" mesh="vastago_negro" material="negro"/>
+            <site name="p6" pos="0 0 0" size="0.012"/>
+            <body name="cruz_t6" quat="0.817641219 -0.573876305 -0.0461391744 9.38193022e-07">
+              <inertial pos="2.65555542e-08 -2.99925001e-07 9.93207925e-08" mass="0.635059" fullinertia="0.000465730367 0.000473680332 0.00047385655 -6.46934817e-07 6.54876978e-07 -8.10020859e-06"/>
+              <joint name="u6_t2" type="hinge" axis="0.996783594 0.080140289 -0" range="-19.9309 135.0691"/>
+              <geom type="mesh" mesh="cruceta_sup" material="negro_satinado"/>
+            </body>
+          </body>
+        </body>
+      </body>
+
+    <!-- Mesa movil: origen en el pivote (centro de los centros de junta de la mesa) -->
+    <body name="mesa" pos="0 0 1.33619438">
+      <freejoint name="mesa"/>
+      <inertial pos="0.0252913515 -5.14678084e-10 0.0798428372" mass="104.328" fullinertia="16.9491498 14.5491495 17.527827 2.23442598e-09 0.0850167092 1.68903377e-08"/>
+      <geom type="mesh" mesh="placa_mesa" material="placa_mesa" pos="0 0 0.12"/>
+      <geom type="mesh" mesh="riel_portico" material="acero" pos="-0 -0 -1.33619438"/>
+      <geom type="mesh" mesh="cohete" material="blanco" pos="-0 -0 -1.33619438"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="0.351962557 0.364467897 -2.27373675e-16" quat="0.871225913 -0.321072764 -0.21062688 0.305800599"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="0.139657179 0.487042463 -2.27373675e-16" quat="0.771366919 -0.260580277 -0.282044893 0.507485639"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="-0.491619736 0.122574567 -2.27373675e-16" quat="0.170781869 0.0218718466 -0.38337061 0.907404073"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="-0.491619736 -0.122574567 -2.27373675e-16" quat="-0.0538119954 0.113967904 -0.366691586 0.921766167"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="0.139657179 -0.487042463 -2.27373675e-16" quat="0.700444044 -0.342944611 0.17274373 -0.601603474"/>
+      <geom type="mesh" mesh="anclaje_sup" material="negro" pos="0.351962557 -0.364467897 -2.27373675e-16" quat="0.825178915 -0.374548181 0.0846466928 -0.414280529"/>
+      <site name="mesa_imu" pos="0 0 0" size="0.02" rgba="0 1 0 1"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <connect name="u1_t1a" body1="cruz_t1" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u1_t1b" body1="cruz_t1" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+    <connect name="u2_t1a" body1="cruz_t2" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u2_t1b" body1="cruz_t2" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+    <connect name="u3_t1a" body1="cruz_t3" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u3_t1b" body1="cruz_t3" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+    <connect name="u4_t1a" body1="cruz_t4" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u4_t1b" body1="cruz_t4" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+    <connect name="u5_t1a" body1="cruz_t5" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u5_t1b" body1="cruz_t5" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+    <connect name="u6_t1a" body1="cruz_t6" body2="mesa" anchor="0.00170640064 -0.021225608 -0.021132008"/>
+    <connect name="u6_t1b" body1="cruz_t6" body2="mesa" anchor="-0.00170640064 0.021225608 0.021132008"/>
+  </equality>
+
+  <actuator>
+    <!-- Valvulas 4WREE: u en [-1, 1] -> el cilindro busca la velocidad u*0.29 m/s, con fuerza limitada por la presion de
+         suministro (A_piston y A_anular x 160 bar). x{i} es la carrera desde el retraido: largo entre centros de junta = 1.0047 + x -->
+    <general name="valvula1" joint="x1" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+    <general name="valvula2" joint="x2" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+    <general name="valvula3" joint="x3" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+    <general name="valvula4" joint="x4" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+    <general name="valvula5" joint="x5" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+    <general name="valvula6" joint="x6" ctrlrange="-1 1" forcerange="-10254 20106" dyntype="filter" dynprm="0.005" gainprm="14500" biastype="affine" biasprm="0 0 -50000"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="pos_x1" joint="x1"/>
+    <jointpos name="pos_x2" joint="x2"/>
+    <jointpos name="pos_x3" joint="x3"/>
+    <jointpos name="pos_x4" joint="x4"/>
+    <jointpos name="pos_x5" joint="x5"/>
+    <jointpos name="pos_x6" joint="x6"/>
+    <framepos name="pos_mesa" objtype="site" objname="mesa_imu"/>
+    <framequat name="quat_mesa" objtype="site" objname="mesa_imu"/>
+    <framequat name="quat_base" objtype="site" objname="imu"/>
+  </sensor>
+</mujoco>

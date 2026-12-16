@@ -1,5 +1,7 @@
 # MARLUP en MuJoCo
 
+> **Versión 1 (3-RPS), conservada como historia del proyecto.** La versión vigente es MARLUP v2, el Stewart 6-GDL: [`../../STEWART_6GDL/`](../../STEWART_6GDL/README.md).
+
 Modelo multicuerpo de la plataforma de nivelación sobre su **base flotante**, con las mallas reales del CAD, hidrodinámica de oleaje irregular y control tanto clásico (`IK + 3 PI`) como por aprendizaje por refuerzo (`RL · PPO`).
 Requiere MuJoCo ≥ 3.0, numpy, matplotlib y pillow (probado con MuJoCo 3.3.3).
 

@@ -1,0 +1,25 @@
+{
+ "float_v1_m": [
+  3.0,
+  2.6
+ ],
+ "float_nuevo_m": [
+  2.66,
+  3.05
+ ],
+ "base_R_v1_m": 0.76,
+ "base_R_nuevo_m": 1.0,
+ "razon_base_nuevo_sobre_v1": 1.31,
+ "mesa_v1": "plato Ø1.30 m",
+ "mesa_nuevo_m": [
+  1.07,
+  1.24
+ ],
+ "altura_mesa_v1_m (pose CAD)": 1.76,
+ "altura_mesa_nuevo_m": 1.47,
+ "cohete_m": [
+  1.05,
+  0.169
+ ],
+ "pata": "malla original del CAD de v1: 1005 mm retraida, 1455 mm extendida entre centros de junta (carrera 450); neutra 1230 mm"
+}

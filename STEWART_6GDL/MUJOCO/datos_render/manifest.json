@@ -1,0 +1,1590 @@
+{
+ "version": 1,
+ "descripcion": "Stewart 6-GDL de MARLUP sobre base flotante con oleaje (MuJoCo), IK + 6 PI. Generado por simular_stewart.py",
+ "unidades": {
+  "posicion": "m",
+  "tiempo": "s",
+  "cuaternion": "w x y z",
+  "mallas": "mm (multiplicar por 0.001)",
+  "ejes": "x, y horizontales, z arriba"
+ },
+ "simulacion": {
+  "duracion_s": 39.9899999999975,
+  "paso_datos_s": 0.010000000000000002,
+  "n_pasos": 4000,
+  "timestep_mujoco_s": 0.001,
+  "fps_video_original": 30.0
+ },
+ "cuerpos": [
+  "base",
+  "cruz_b1",
+  "cuerpo1",
+  "vastago1",
+  "cruz_t1",
+  "cruz_b2",
+  "cuerpo2",
+  "vastago2",
+  "cruz_t2",
+  "cruz_b3",
+  "cuerpo3",
+  "vastago3",
+  "cruz_t3",
+  "cruz_b4",
+  "cuerpo4",
+  "vastago4",
+  "cruz_t4",
+  "cruz_b5",
+  "cuerpo5",
+  "vastago5",
+  "cruz_t5",
+  "cruz_b6",
+  "cuerpo6",
+  "vastago6",
+  "cruz_t6",
+  "mesa"
+ ],
+ "geoms": [
+  {
+   "cuerpo": "base",
+   "malla": "base_anillo",
+   "material": "acero_galvanizado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "base_anillo.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "flotador_modulos",
+   "material": "plastico_naranja",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "flotador_modulos.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "flotador_lamina",
+   "material": "aluminio",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "flotador_lamina.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "flotador_revestimiento",
+   "material": "inox",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "flotador_revestimiento.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    0.970295726,
+    0.241921896,
+    0.28
+   ],
+   "quat": [
+    0.705486879,
+    0.169188325,
+    -0.160499072,
+    -0.669256021
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b1",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo1",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo1",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo1",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo1",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago1",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago1",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago1",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t1",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    -0.275637356,
+    0.961261696,
+    0.28
+   ],
+   "quat": [
+    0.971494859,
+    0.232981456,
+    0.0102118725,
+    0.0425804937
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b2",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo2",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo2",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo2",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo2",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago2",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago2",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago2",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t2",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    -0.69465837,
+    0.7193398,
+    0.28
+   ],
+   "quat": [
+    0.932336156,
+    0.223590436,
+    0.0662718518,
+    0.276341549
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b3",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo3",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo3",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo3",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo3",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago3",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago3",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago3",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t3",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    -0.69465837,
+    -0.7193398,
+    0.28
+   ],
+   "quat": [
+    0.44887164,
+    0.107646987,
+    0.206873796,
+    0.862629474
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b4",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo4",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo4",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo4",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo4",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago4",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago4",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago4",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t4",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    -0.275637356,
+    -0.961261696,
+    0.28
+   ],
+   "quat": [
+    0.226849276,
+    0.0544021107,
+    0.226770923,
+    0.94559757
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b5",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo5",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo5",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo5",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo5",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago5",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago5",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago5",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t5",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "base",
+   "malla": "anclaje_base",
+   "material": "negro",
+   "pos": [
+    0.970295726,
+    -0.241921896,
+    0.28
+   ],
+   "quat": [
+    -0.522623219,
+    -0.125334469,
+    0.196661924,
+    0.82004898
+   ],
+   "archivo": "anclaje_base.stl"
+  },
+  {
+   "cuerpo": "cruz_b6",
+   "malla": "cruceta_base",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_base.stl"
+  },
+  {
+   "cuerpo": "cuerpo6",
+   "malla": "cuerpo_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_acero.stl"
+  },
+  {
+   "cuerpo": "cuerpo6",
+   "malla": "cuerpo_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_cromo.stl"
+  },
+  {
+   "cuerpo": "cuerpo6",
+   "malla": "cuerpo_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_negro.stl"
+  },
+  {
+   "cuerpo": "cuerpo6",
+   "malla": "cuerpo_pintura_azul",
+   "material": "pintura_azul",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cuerpo_pintura_azul.stl"
+  },
+  {
+   "cuerpo": "vastago6",
+   "malla": "vastago_acero",
+   "material": "acero",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_acero.stl"
+  },
+  {
+   "cuerpo": "vastago6",
+   "malla": "vastago_cromo",
+   "material": "cromo",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_cromo.stl"
+  },
+  {
+   "cuerpo": "vastago6",
+   "malla": "vastago_negro",
+   "material": "negro",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "vastago_negro.stl"
+  },
+  {
+   "cuerpo": "cruz_t6",
+   "malla": "cruceta_sup",
+   "material": "negro_satinado",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cruceta_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "placa_mesa",
+   "material": "placa_mesa",
+   "pos": [
+    0.0,
+    0.0,
+    0.12
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "placa_mesa.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "riel_portico",
+   "material": "acero",
+   "pos": [
+    -0.0,
+    -0.0,
+    -1.33619438
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "riel_portico.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "cohete",
+   "material": "blanco",
+   "pos": [
+    -0.0,
+    -0.0,
+    -1.33619438
+   ],
+   "quat": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "archivo": "cohete.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    0.351962557,
+    0.364467897,
+    -2.27373675e-16
+   ],
+   "quat": [
+    0.871225913,
+    -0.321072764,
+    -0.21062688,
+    0.305800599
+   ],
+   "archivo": "anclaje_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    0.139657179,
+    0.487042463,
+    -2.27373675e-16
+   ],
+   "quat": [
+    0.771366919,
+    -0.260580277,
+    -0.282044893,
+    0.507485639
+   ],
+   "archivo": "anclaje_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    -0.491619736,
+    0.122574567,
+    -2.27373675e-16
+   ],
+   "quat": [
+    0.170781869,
+    0.0218718466,
+    -0.38337061,
+    0.907404073
+   ],
+   "archivo": "anclaje_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    -0.491619736,
+    -0.122574567,
+    -2.27373675e-16
+   ],
+   "quat": [
+    -0.0538119954,
+    0.113967904,
+    -0.366691586,
+    0.921766167
+   ],
+   "archivo": "anclaje_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    0.139657179,
+    -0.487042463,
+    -2.27373675e-16
+   ],
+   "quat": [
+    0.700444044,
+    -0.342944611,
+    0.17274373,
+    -0.601603474
+   ],
+   "archivo": "anclaje_sup.stl"
+  },
+  {
+   "cuerpo": "mesa",
+   "malla": "anclaje_sup",
+   "material": "negro",
+   "pos": [
+    0.351962557,
+    -0.364467897,
+    -2.27373675e-16
+   ],
+   "quat": [
+    0.825178915,
+    -0.374548181,
+    0.0846466928,
+    -0.414280529
+   ],
+   "archivo": "anclaje_sup.stl"
+  }
+ ],
+ "materiales": {
+  "acero": {
+   "base": [
+    0.62,
+    0.65,
+    0.7
+   ],
+   "kd": 0.6,
+   "ks": 0.6,
+   "sh": 40,
+   "env": 0.4,
+   "metal": 0.9,
+   "rough": 0.4
+  },
+  "acero_galvanizado": {
+   "base": [
+    0.42,
+    0.44,
+    0.46
+   ],
+   "kd": 0.7,
+   "ks": 0.5,
+   "sh": 30,
+   "env": 0.3,
+   "metal": 1.0,
+   "rough": 0.5
+  },
+  "aluminio": {
+   "base": [
+    0.82,
+    0.84,
+    0.87
+   ],
+   "kd": 0.3,
+   "ks": 0.95,
+   "sh": 55,
+   "env": 0.7,
+   "metal": 1.0,
+   "rough": 0.38
+  },
+  "blanco": {
+   "base": [
+    0.95,
+    0.95,
+    0.97
+   ],
+   "kd": 1.0,
+   "ks": 0.3,
+   "sh": 30,
+   "env": 0.05,
+   "metal": 0.0,
+   "rough": 0.4
+  },
+  "cromo": {
+   "base": [
+    0.86,
+    0.87,
+    0.9
+   ],
+   "kd": 0.2,
+   "ks": 1.0,
+   "sh": 110,
+   "env": 0.8,
+   "metal": 1.0,
+   "rough": 0.1
+  },
+  "inox": {
+   "base": [
+    0.9,
+    0.91,
+    0.94
+   ],
+   "kd": 0.2,
+   "ks": 0.95,
+   "sh": 110,
+   "env": 0.85,
+   "metal": 1.0,
+   "rough": 0.1
+  },
+  "negro": {
+   "base": [
+    0.025,
+    0.025,
+    0.03
+   ],
+   "kd": 1.0,
+   "ks": 0.45,
+   "sh": 45,
+   "env": 0.1,
+   "metal": 0.3,
+   "rough": 0.45
+  },
+  "negro_satinado": {
+   "base": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "kd": 1.0,
+   "ks": 0.3,
+   "sh": 30,
+   "env": 0.08,
+   "metal": 0.3,
+   "rough": 0.55
+  },
+  "pintura_azul": {
+   "base": [
+    0.07,
+    0.2,
+    0.62
+   ],
+   "kd": 1.0,
+   "ks": 0.4,
+   "sh": 35,
+   "env": 0.1,
+   "metal": 0.1,
+   "rough": 0.35
+  },
+  "placa_mesa": {
+   "base": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "kd": 0.6,
+   "ks": 0.55,
+   "sh": 40,
+   "env": 0.4,
+   "metal": 0.8,
+   "rough": 0.4
+  },
+  "plastico_naranja": {
+   "base": [
+    0.82,
+    0.48,
+    0.2
+   ],
+   "kd": 1.0,
+   "ks": 0.1,
+   "sh": 10,
+   "env": 0.0,
+   "metal": 0.0,
+   "rough": 0.65
+  }
+ },
+ "oleaje": {
+  "hs": 2.0,
+  "tp": 8.0,
+  "direccion_deg": 45.0,
+  "rampa_s": 10.0,
+  "n_componentes": 24,
+  "formula": "eta(x,y,t) = min(1, t/rampa) * sum_i a_i cos(k_i (x cx_i + y cy_i) - w_i t + fase_i)  (agua profunda, k = w^2/g)",
+  "nota": "el video de MuJoCo dibuja una ventana de 160 m que sigue a la base (salta de 0.25 m en 0.25 m) con la ola atenuada a 0 en los ultimos 15 m; para un render basta evaluar eta alrededor de la base"
+ },
+ "mar_visual": {
+  "estilo": "deep",
+  "cielo": "atardecer",
+  "curvas_de_nivel_cada_m": 0.25,
+  "eta_saturacion_m": 1.0,
+  "ventana_m": 160.0,
+  "atenuacion_borde_m": 15.0
+ },
+ "flotador": {
+  "z_equilibrio_base_m": 0.3228773173212003,
+  "calado_m": 0.361000661063684,
+  "GM_m": 1.425896635186293,
+  "nota": "flotador SIN validar (GM 1.4 m contra 0.12 m de v1)"
+ },
+ "camara_video": {
+  "modo": "fija",
+  "lookat_inicial": [
+   0.0,
+   0.0,
+   1.3228773173212003
+  ],
+  "distancia_m": 9.0,
+  "azimut_deg": 135.0,
+  "elevacion_deg": -9.0,
+  "ojo_inicial": [
+   6.285610110003392,
+   -6.285610110003393,
+   2.7307875026832784
+  ],
+  "fov_vertical_deg": 45.0,
+  "nota": "con camara fija el lookat no cambia; con 'sigue' es la posicion de `base` + (0, 0, 1)"
+ },
+ "render_story": {
+  "formato": "historia de Instagram, vertical 9:16",
+  "resolucion": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "n_cuadros": 1200,
+  "camara": {
+   "tipo": "FIJA (no se mueve en todo el video)",
+   "lookat": [
+    0.23883548170226243,
+    0.12320311990277422,
+    1.3456933431062483
+   ],
+   "ojo": [
+    14.14849486317735,
+    -13.786456261572315,
+    3.413222818135125
+   ],
+   "distancia_m": 19.779583573660723,
+   "azimut_deg": 135.0,
+   "elevacion_deg": -6.0,
+   "fov_vertical_deg": 35.0,
+   "blender": {
+    "sensor_fit": "VERTICAL",
+    "sensor_height_mm": 36.0,
+    "lens_mm": 57.08870644253783,
+    "nota": "Blender: camera.data.sensor_fit='VERTICAL'; lens = 18/tan(fov_v/2); apuntar con track-to o con la matriz look-at"
+   },
+   "caja_que_encuadra_m": {
+    "min": [
+     -2.089042887617895,
+     -1.9784617812886667,
+     -1.3508601732278929
+    ],
+    "max": [
+     2.5667138510224197,
+     2.224868021094215,
+     4.0422468594403895
+    ]
+   }
+  },
+  "rastro": {
+   "cuerpo": "base",
+   "punto_local": [
+    0,
+    0,
+    0
+   ],
+   "paso_s": 0.05,
+   "color_rgb": [
+    0.95,
+    0.05,
+    0.05
+   ],
+   "ancho_m": 0.05,
+   "material": "emision roja (Emission strength ~4) para que se lea sobre el mar",
+   "crece_con_el_tiempo": true,
+   "nota": "polilinea de la posicion del origen de `base` (trayectoria.npz) cada 0.05 s, desde t = 0 hasta el cuadro actual; en MuJoCo es el rastro rojo de rastro_marlup.py"
+  },
+  "hud_opcional": "panel con t, eta, roll/pitch de base y mesa (senales.npz); no es obligatorio en el render"
+ },
+ "senales": {
+  "archivo": "senales.npz",
+  "columnas": [
+   "t",
+   "base_roll",
+   "base_pitch",
+   "mesa_roll",
+   "mesa_pitch",
+   "x1",
+   "x2",
+   "x3",
+   "x4",
+   "x5",
+   "x6",
+   "x_ref1",
+   "x_ref2",
+   "x_ref3",
+   "x_ref4",
+   "x_ref5",
+   "x_ref6",
+   "u1",
+   "u2",
+   "u3",
+   "u4",
+   "u5",
+   "u6",
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "apertura_lazos",
+   "base_z",
+   "eta",
+   "V_sumergido",
+   "base_x",
+   "base_y"
+  ],
+  "periodo_s": 0.01,
+  "notas": "angulos en rad; x, x_ref en m (carrera desde el retraido, 0..0.45); u adimensional; F en N"
+ },
+ "verificacion": {
+  "error_max_caja_envolvente_m": 5.199515840104141e-08,
+  "que": "pose(cuerpo) x (pos, quat) del manifest x STL(mm) reconstruye cada geom como MuJoCo, a esa precision",
+  "pose_de_prueba": "base girada 4/-6/10 grados (xyz); las 73 mallas reconstruidas contra geom_xpos/geom_xmat de MuJoCo"
+ },
+ "notas": [
+  "La base (`base`) lleva el anillo, el flotador y los 6 anclajes inferiores; `mesa` lleva la placa, el riel y el cohete.",
+  "El rastro rojo del video es la polilinea de la posicion de `base` cada 0.05 s.",
+  "Los geoms del cuerpo `base` y de las patas ya estan expresados en el marco de su cuerpo: no hace falta ninguna otra transformacion."
+ ]
+}

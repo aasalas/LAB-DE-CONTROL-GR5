@@ -1,0 +1,10 @@
+extend-exclude = ["*.ipynb"]
+line-length = 130
+
+
+[lint]
+# Scripts de diseño/render en estilo de exploración: se toleran estos avisos de estilo.
+extend-ignore = ["C408", "RUF015", "RUF046", "RUF059", "RUF017", "ISC004", "S110", "S112", "BLE001", "F841"]
+
+[format]
+exclude = ["*.ipynb"]
